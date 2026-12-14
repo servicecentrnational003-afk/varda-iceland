@@ -44,7 +44,8 @@ img,video,canvas,svg{display:block}
 @media (hover:hover) and (pointer:fine){.pill:hover{background:#ff7a45}}
 .live{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:15px;color:rgba(243,246,245,.86)}
 .live b{color:#fff;font-weight:600}
-.live .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(255,91,31,.6);animation:ping 2.4s var(--ease-out) infinite}
+.live .dot{width:8px;height:8px;border-radius:50%;background:rgba(243,246,245,.5)}
+.live.is-live .dot{background:var(--orange);animation:ping 2.4s var(--ease-out) infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,91,31,.55)}70%,100%{box-shadow:0 0 0 10px rgba(255,91,31,0)}}
 .arrow{display:inline-block;width:14px;height:14px;transition:transform .6s var(--ease-out)}
 .hero h1{align-self:end;font-weight:800;line-height:.86;letter-spacing:-.035em;font-size:clamp(58px,10.4vw,176px);font-variation-settings:"wdth" 112;max-width:12ch;white-space:nowrap}
@@ -308,6 +309,7 @@ function renderWx() {
   $('lv-t').textContent = fmtT(w0.t);
   $('lv-w').textContent = `wind ${Math.round(w0.w)} m/s from ${COMPASS(w0.d)}`;
   $('lv-c').textContent = WCODE(w0.c);
+  document.querySelector('.live').classList.toggle('is-live', wxLive);
   $('lv-time').textContent = wxLive ? `updated ${rkTime()} local time` : 'sample reading';
   $('board').innerHTML = HUTS.map((h, i) => { const w = WX[i]; return `<div class="st"><h3>${h.name}</h3><span class="el num">${h.alt.toLocaleString('en')} m</span><span class="t num">${fmtT(w.t)}</span><span class="c">${WCODE(w.c)}</span><div class="wind">${arrowSvg(w.d)}<div><b class="num">${Math.round(w.w)} m/s</b> from ${COMPASS(w.d)}<small class="num">gusts to ${Math.round(w.g)} m/s</small></div></div></div>`; }).join('');
   $('src').textContent = wxLive ? `Weather from Open-Meteo, updated ${rkTime()} Reykjavík time. Refreshes every ten minutes.` : 'Live feed unavailable, showing a sample December reading. Weather data: Open-Meteo.';
