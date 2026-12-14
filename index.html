@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Varða — Laugavegur trail, Iceland</title>
+<meta name="description" content="Four days on foot from the hot springs of Landmannalaugar to the birch valley of Þórsmörk, with a mountain guide.">
+<meta name="shot-bg" content="#23292d">
+<meta name="video-hold" content="110">
+<meta name="video-move" content="640">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --basalt:#23292d; --basalt-2:#2e363b; --glacier:#dde6e4; --mist:#c7d4d2; --moss:#9bb07a; --rhyolite:#d8a24a;
+  --orange:#ff5b1f; --ice:#9fc7cf; --ink:#1a1f22; --line:rgba(35,41,45,.16);
+  --ease-out:cubic-bezier(0.23,1,0.32,1); --ease-io:cubic-bezier(0.77,0,0.175,1);
+  --pad:clamp(20px,3.2vw,48px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--ink);background:var(--glacier);font-variation-settings:"wdth" 100}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video,canvas,svg{display:block}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ===== hero ===== */
+.hero{position:relative;height:max(100svh,700px);overflow:hidden;color:#f3f6f5;background:var(--basalt)}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(23,28,31,.55) 0%,rgba(23,28,31,0) 26%,rgba(23,28,31,0) 50%,rgba(23,28,31,.78) 100%)}
+.hero-ui{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:auto auto 1fr auto;padding:24px var(--pad) 30px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;font-variation-settings:"wdth" 112;letter-spacing:-.01em}
+.brand svg{width:30px;height:30px}
+.nav{display:flex;align-items:center;gap:30px;font-size:15px}
+.nav a{opacity:.86;transition:opacity .2s ease}
+@media (hover:hover) and (pointer:fine){.nav a:hover{opacity:1}}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;background:var(--orange);color:#1a1209;font-weight:600;transition:transform .16s var(--ease-out),background-color .2s ease}
+.pill:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.pill:hover{background:#ff7a45}}
+.live{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:15px;color:rgba(243,246,245,.86)}
+.live b{color:#fff;font-weight:600}
+.live .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(255,91,31,.6);animation:ping 2.4s var(--ease-out) infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,91,31,.55)}70%,100%{box-shadow:0 0 0 10px rgba(255,91,31,0)}}
+.arrow{display:inline-block;width:14px;height:14px;transition:transform .6s var(--ease-out)}
+.hero h1{align-self:end;font-weight:800;line-height:.86;letter-spacing:-.035em;font-size:clamp(58px,10.4vw,176px);font-variation-settings:"wdth" 112;max-width:12ch;white-space:nowrap}
+.hero h1 span{display:block}
+.hero-foot{display:grid;grid-template-columns:minmax(0,38ch) 1fr;gap:40px;align-items:end;margin-top:28px}
+.hero-foot p{font-size:18px;line-height:1.5;color:rgba(243,246,245,.9)}
+.facts{display:flex;justify-content:flex-end;gap:clamp(18px,3vw,44px)}
+.facts div{display:grid;gap:2px}
+.facts b{font-size:clamp(26px,2.6vw,40px);font-weight:700;font-variation-settings:"wdth" 120;letter-spacing:-.02em;line-height:1}
+.facts span{font-size:14px;color:rgba(243,246,245,.72)}
+
+/* ===== trail map ===== */
+.trail{position:relative;height:640vh;background:var(--glacier)}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--mist)}
+.view{position:absolute;inset:0;perspective:1300px;perspective-origin:62% 30%}
+.plane{position:absolute;left:0;top:0;width:3200px;height:3400px;will-change:transform}
+.plane canvas,.plane svg{position:absolute;inset:0;width:100%;height:100%}
+.plane canvas{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.stage::before{content:"";position:absolute;inset:0 0 auto 0;height:34%;z-index:2;pointer-events:none;background:linear-gradient(180deg,var(--mist) 8%,rgba(199,212,210,0))}
+.r-plan{fill:none;stroke:var(--basalt);stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round;opacity:.55}
+.r-done{fill:none;stroke:var(--orange);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.r-glow{fill:none;stroke:var(--orange);stroke-width:22;stroke-linecap:round;opacity:.18}
+.hut circle{fill:var(--glacier);stroke:var(--basalt);stroke-width:4}
+.hut.on circle{fill:var(--orange);stroke:var(--basalt)}
+.hut text{font:700 30px Archivo,sans-serif;font-variation-settings:"wdth" 110;fill:var(--basalt);paint-order:stroke;stroke:var(--glacier);stroke-width:8px}
+.hut .alt{font-size:22px;font-weight:500}
+.head-dot{fill:var(--orange);stroke:#fff;stroke-width:5}
+.head-ring{fill:none;stroke:var(--orange);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:ring 1.8s var(--ease-out) infinite}
+@keyframes ring{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}
+
+.panel{position:absolute;z-index:3;left:var(--pad);top:96px;width:min(400px,calc(100% - 2*var(--pad)));background:var(--basalt);color:#eef2f1;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(20,26,29,.6)}
+.panel figure{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--basalt-2)}
+.panel figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.panel figure img.on{opacity:1}
+.panel-body{padding:20px 22px 22px}
+.dayline{display:flex;justify-content:space-between;align-items:baseline;color:var(--rhyolite);font-weight:600;font-size:15px}
+.panel h2{margin-top:6px;font-size:30px;line-height:1.02;font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.02em}
+.panel h2 small{display:block;font-size:16px;font-weight:500;color:rgba(238,242,241,.66);letter-spacing:0;margin-top:4px}
+.panel p{margin-top:12px;font-size:15.5px;line-height:1.5;color:rgba(238,242,241,.84)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:16px;border-top:1px solid rgba(238,242,241,.14)}
+.stats div{padding-top:12px}
+.stats b{display:block;font-size:22px;font-weight:700;font-variation-settings:"wdth" 116}
+.stats span{font-size:13px;color:rgba(238,242,241,.62)}
+.hutwx{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;white-space:nowrap;margin-top:16px;padding:12px 14px;border-radius:4px;background:rgba(238,242,241,.07);font-size:14.5px}
+.hutwx b{font-size:20px;font-weight:700;margin-left:auto}
+.swap{transition:opacity .25s ease,transform .25s var(--ease-out)}
+.swap.out{opacity:0;transform:translateY(6px)}
+
+.odo{position:absolute;z-index:3;right:var(--pad);top:88px;text-align:right;color:var(--basalt)}
+.odo b{display:block;font-size:clamp(64px,8vw,132px);line-height:.9;font-weight:800;letter-spacing:-.04em;font-variation-settings:"wdth" 70}
+.odo span{font-size:16px;font-weight:500}
+.profile{position:absolute;z-index:3;left:0;right:0;bottom:0;height:150px;padding:0 var(--pad) 18px;background:linear-gradient(0deg,rgba(221,230,228,.96) 55%,rgba(221,230,228,0))}
+.profile svg{width:100%;height:100%;overflow:visible}
+.p-base{fill:rgba(35,41,45,.08);stroke:rgba(35,41,45,.35);stroke-width:1.2}
+.p-done{fill:rgba(255,91,31,.22);stroke:var(--orange);stroke-width:2.4}
+.p-tick{font:500 12px Archivo,sans-serif;fill:rgba(35,41,45,.62)}
+.p-hut{font:600 12.5px Archivo,sans-serif;fill:var(--basalt)}
+.legend{position:absolute;z-index:3;right:var(--pad);bottom:160px;display:grid;gap:6px;font-size:13px;color:rgba(35,41,45,.75);text-align:right}
+.legend i{display:inline-block;width:22px;height:10px;border-radius:2px;margin-left:8px;vertical-align:middle}
+
+/* ===== weather board ===== */
+.now{padding:clamp(80px,11vw,150px) var(--pad) clamp(70px,9vw,120px);background:var(--glacier)}
+.now-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34ch);gap:40px;align-items:end}
+.now h2{font-size:clamp(44px,6vw,96px);line-height:.92;font-weight:800;letter-spacing:-.035em;font-variation-settings:"wdth" 100}
+.now-head p{color:rgba(26,31,34,.75)}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-weight:600}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--ice)}
+.status.open i{background:var(--moss)}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:56px;border-top:2px solid var(--basalt)}
+.st{padding:22px 18px 26px 0;border-right:1px solid var(--line);display:grid;gap:4px;align-content:start}
+.st+.st{padding-left:18px}
+.st:last-child{border-right:0}
+.st h3{font-size:19px;font-weight:700;font-variation-settings:"wdth" 104;line-height:1.15}
+.st .el{font-size:14px;color:rgba(26,31,34,.7)}
+.st .t{margin-top:18px;font-size:clamp(44px,4.6vw,72px);font-weight:800;line-height:1;letter-spacing:-.04em;font-variation-settings:"wdth" 75}
+.st .c{font-size:15px;color:rgba(26,31,34,.78);min-height:1.5em}
+.wind{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px}
+.wind svg{width:34px;height:34px;flex:none}
+.wind small{display:block;color:rgba(26,31,34,.7);font-size:13px}
+.src{margin-top:22px;font-size:14px;color:rgba(26,31,34,.74)}
+
+/* ===== departures ===== */
+.book{background:var(--basalt);color:#eef2f1;padding:clamp(80px,10vw,140px) var(--pad)}
+.book-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px)}
+.book h2{font-size:clamp(44px,5.4vw,88px);line-height:.92;font-weight:800;letter-spacing:-.035em;font-variation-settings:"wdth" 96}
+.book .lead{margin-top:22px;max-width:40ch;color:rgba(238,242,241,.82)}
+.incl{margin-top:28px;display:grid;gap:10px;list-style:none;color:rgba(238,242,241,.86)}
+.incl li{display:flex;gap:12px}
+.incl li::before{content:"";flex:none;width:12px;height:12px;margin-top:6px;border:2px solid var(--rhyolite);border-radius:50%}
+.strip{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;margin-top:36px}
+.strip img{width:100%;height:100%;object-fit:cover;border-radius:4px;aspect-ratio:4/3}
+.strip img:first-child{grid-row:span 2;aspect-ratio:auto}
+.dep{list-style:none;border-top:1px solid rgba(238,242,241,.2)}
+.dep li{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.2fr) 80px 140px;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid rgba(238,242,241,.14)}
+.dep .d{font-size:clamp(22px,2vw,30px);font-weight:700;font-variation-settings:"wdth" 110;letter-spacing:-.01em}
+.dep .d small{display:block;font-size:14px;font-weight:500;color:rgba(238,242,241,.6);letter-spacing:0;font-variation-settings:"wdth" 100}
+.seats{display:flex;gap:4px;flex-wrap:wrap}
+.seats i{width:12px;height:12px;border-radius:2px;background:rgba(238,242,241,.18)}
+.seats i.taken{background:rgba(238,242,241,.5)}
+.seat-note{display:block;margin-top:6px;font-size:13.5px;color:rgba(238,242,241,.66)}
+.dep .pr{font-size:20px;font-weight:600}
+.dep button{height:44px;width:100%;padding:0 18px;border-radius:999px;border:1.5px solid rgba(238,242,241,.5);font-weight:600;transition:transform .16s var(--ease-out),background-color .2s ease,border-color .2s ease}
+.dep button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.dep button:not(:disabled):hover{background:var(--orange);border-color:var(--orange);color:#1a1209}}
+.dep button:disabled{opacity:.4;cursor:default}
+.dep li.full .d{opacity:.5}
+
+footer{background:var(--basalt);color:rgba(238,242,241,.7);padding:0 var(--pad) 40px;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:30px;padding-top:28px;border-top:1px solid rgba(238,242,241,.14)}
+.foot p{max-width:52ch}
+.toast{position:fixed;left:50%;bottom:24px;z-index:20;translate:-50% 0;background:var(--glacier);color:var(--ink);padding:14px 20px;border-radius:6px;box-shadow:0 14px 40px -12px rgba(0,0,0,.45);font-size:15px;opacity:0;transform:translateY(10px);transition:opacity .2s ease,transform .25s var(--ease-out);pointer-events:none;max-width:calc(100% - 40px)}
+.toast.on{opacity:1;transform:none}
+
+@media (max-width:980px){
+  .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}
+  .st:nth-child(odd){padding-right:18px}
+  .book-grid{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .nav a{display:none}
+  .hero-foot{grid-template-columns:1fr;gap:22px}
+  .facts{justify-content:flex-start}
+  .hero h1{font-size:clamp(46px,14vw,90px)}
+  .now-head{grid-template-columns:1fr}
+  .panel{top:auto;bottom:16px;left:12px;right:12px;width:auto}
+  .panel figure{display:none}
+  .panel-body{padding:16px 18px 18px}
+  .panel h2{font-size:24px}
+  .panel p{display:none}
+  .hutwx{margin-top:12px}
+  .odo{top:76px}
+  .odo b{font-size:64px}
+  .profile,.legend{display:none}
+  .dep li{grid-template-columns:1fr auto;gap:12px}
+  .dep button{width:auto}
+  .dep .seats-wrap{grid-column:1/-1;order:3}
+  .strip{grid-template-columns:1fr 1fr}
+  .foot{flex-direction:column}
+}
+@media (max-width:520px){.st h3{font-size:16px;overflow-wrap:anywhere}.facts{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:16px 36px}.facts b{white-space:nowrap}.st .t{font-size:44px}.st:last-child{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.live .dot,.head-ring{animation:none}.swap{transition:opacity .2s ease}.swap.out{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" data-shot="hero">
+  <video class="hero-vid" id="hv" src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Aerial flight over the striped rhyolite mountains of Landmannalaugar"></video>
+  <div class="hero-ui">
+    <div class="bar">
+      <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="27" rx="12" ry="4" fill="#9bb07a"/><ellipse cx="16" cy="20" rx="9" ry="4" fill="#d8a24a"/><ellipse cx="16" cy="13.5" rx="6.5" ry="3.4" fill="#9fc7cf"/><ellipse cx="16" cy="7.5" rx="4" ry="2.6" fill="#ff5b1f"/></svg>Varða</a>
+      <nav class="nav"><a href="#trail">The trail</a><a href="#now">Trail weather</a><a href="#book">Departures</a><a class="pill" href="#book">Book 2027</a></nav>
+    </div>
+    <div class="live" aria-live="polite"><i class="dot" aria-hidden="true"></i><span>Landmannalaugar now</span><b class="num" id="lv-t">−4 °C</b><span id="lv-w">wind 9 m/s</span><span id="lv-c">light snow</span><span id="lv-time"></span></div>
+    <h1 id="h1"><span>Hot springs</span><span>to glacier</span></h1>
+    <div class="hero-foot">
+      <p>Four days on foot along the Laugavegur trail, from the steaming valley of Landmannalaugar to the birch woods of Þórsmörk. A mountain guide, five huts and one river you cross in your socks.</p>
+      <div class="facts"><div><b class="num">55 km</b><span>on foot</span></div><div><b class="num">4 days</b><span>hut to hut</span></div><div><b class="num">1,050 m</b><span>highest hut</span></div><div><b class="num">10</b><span>walkers per group</span></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="trail" id="trail" aria-label="The route, day by day">
+  <div class="stage" data-shot="section">
+    <div class="view"><div class="plane" id="plane"><canvas id="topo" aria-hidden="true"></canvas><svg id="rt" viewBox="0 0 3200 3400" aria-hidden="true"></svg></div></div>
+    <div class="odo"><b class="num" id="km">0.0</b><span>of 55 km walked</span></div>
+    <article class="panel" id="panel">
+      <figure><img src="img/hut1.jpg" alt="Hut beside a steaming stream at Landmannalaugar" class="on"><img src="img/hut2.jpg" alt="Hrafntinnusker hut on a snowy plateau"><img src="img/hut3.jpg" alt="Huts on the shore of lake Álftavatn"><img src="img/hut4.jpg" alt="Basalt canyon at Emstrur"><img src="img/hut5.jpg" alt="Birch valley of Þórsmörk"></figure>
+      <div class="panel-body swap" id="pbody">
+        <div class="dayline"><span id="p-day">Day 1 of 4</span><span id="p-time">4–5 hours</span></div>
+        <h2 id="p-title">Landmannalaugar to Hrafntinnusker<small id="p-sub">Up through obsidian to the highest hut</small></h2>
+        <p id="p-text">Climb out of the steaming valley past fields of black obsidian. Snow lies on this stretch into July.</p>
+        <div class="stats"><div><b class="num" id="p-km">12 km</b><span>distance</span></div><div><b class="num" id="p-up">+470 m</b><span>climb</span></div><div><b class="num" id="p-dn">−20 m</b><span>descent</span></div></div>
+        <div class="hutwx"><svg class="arrow" id="p-arr" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M7 13l-4-4M7 13l4-4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>At <span id="p-hut">Hrafntinnusker</span> now</span><b class="num" id="p-wt">−9 °C</b><span id="p-ww">wind 14 m/s</span></div>
+      </div>
+    </article>
+    <div class="legend" aria-hidden="true"><span>Glacier<i style="background:#f7fbfb;border:1px solid #9fb6b8"></i></span><span>Rhyolite slopes<i style="background:#e2b874"></i></span><span>Moss<i style="background:#b9c99c"></i></span><span>Route walked<i style="background:#ff5b1f"></i></span></div>
+    <div class="profile"><svg id="prof" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+  </div>
+</section>
+
+<section class="now" id="now" data-shot="detail">
+  <div class="now-head">
+    <div><h2>What the trail is doing right now</h2><div class="status" id="status"><i></i><span id="status-t">Checking the season…</span></div></div>
+    <p>Live conditions at the five huts, refreshed every ten minutes. Your guide reads the same numbers each morning and decides the start time and the river crossings.</p>
+  </div>
+  <div class="board" id="board"></div>
+  <p class="src" id="src">Weather from Open-Meteo.</p>
+</section>
+
+<section class="book" id="book">
+  <div class="book-grid">
+    <div>
+      <h2>Summer 2027 departures</h2>
+      <p class="lead">Groups of ten with one guide from the Icelandic mountain guide association. We start from Reykjavík by highland bus and finish with a hot shower in Þórsmörk.</p>
+      <ul class="incl"><li>Bunks in all four huts and the first night in Landmannalaugar</li><li>Breakfast, trail lunch and a cooked dinner every day</li><li>Highland bus from and back to Reykjavík</li><li>Bag transfer to Álftavatn and Þórsmörk, so you carry a day pack on two days</li></ul>
+      <div class="strip"><img src="img/ford.jpg" alt="Hikers crossing a glacial river hand in hand"><img src="img/kit.jpg" alt="Hiking gear laid out on basalt gravel"><img src="img/night.jpg" alt="Tents under a faint aurora"></div>
+    </div>
+    <ul class="dep" id="dep"></ul>
+  </div>
+</section>
+
+<footer>
+  <div class="foot"><p>A varða is a stone cairn. In the highlands they mark the way when fog comes down, and walkers add a stone as they pass.</p><p>Varða is a concept project and a fictional company.<br>Photos and film generated with AI. Live weather by Open-Meteo.</p></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const root = document.documentElement;
+const cap = () => root.classList.contains('is-capture');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const driven = navigator.webdriver;
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/* ---------- data ---------- */
+const HUTS = [
+  { name: 'Landmannalaugar', alt: 600, lat: 63.991, lon: -19.061 },
+  { name: 'Hrafntinnusker', alt: 1050, lat: 63.933, lon: -19.172 },
+  { name: 'Álftavatn', alt: 550, lat: 63.858, lon: -19.227 },
+  { name: 'Emstrur', alt: 500, lat: 63.766, lon: -19.373 },
+  { name: 'Þórsmörk', alt: 220, lat: 63.684, lon: -19.509 },
+];
+const DAYS = [
+  { km: 12, up: 470, dn: 20, time: '4–5 hours', title: 'Landmannalaugar to Hrafntinnusker', sub: 'Up through obsidian to the highest hut', text: 'Climb out of the steaming valley past fields of black obsidian. Snow lies on this stretch into July.' },
+  { km: 12, up: 90, dn: 590, time: '4–5 hours', title: 'Hrafntinnusker to Álftavatn', sub: 'Ice caves, ridgelines, then the long way down', text: 'Walk the ridges past ice caves and steam vents, then drop to a quiet lake ringed by green hills.' },
+  { km: 15, up: 160, dn: 210, time: '6–7 hours', title: 'Álftavatn to Emstrur', sub: 'Two river fords and a black sand desert', text: 'Wade two glacial rivers in your socks, then cross open black sand under the edge of Mýrdalsjökull.' },
+  { km: 16, up: 180, dn: 460, time: '6–7 hours', title: 'Emstrur to Þórsmörk', sub: 'Along the canyon into the birch woods', text: 'Follow the rim of the Markarfljót canyon down into birch woods, a hot shower and the last dinner together.' },
+];
+const CUM = [0, 12, 24, 39, 55];
+// elevation profile (km, m)
+const PROF = [[0,600],[2,700],[4,790],[6,880],[8,960],[10,1020],[12,1050],[13.5,1010],[15,950],[17,860],[19,760],[21,660],[23,580],[24,550],[26,570],[28,540],[30,520],[32,555],[34,530],[36,505],[39,500],[41,470],[43,430],[45,400],[47,350],[49,300],[51,260],[53,240],[55,220]];
+const elevAt = k => { for (let i = 1; i < PROF.length; i++) if (k <= PROF[i][0]) { const [a, b] = [PROF[i - 1], PROF[i]]; return lerp(a[1], b[1], (k - a[0]) / (b[0] - a[0])); } return 220; };
+
+/* ---------- weather (Open-Meteo, no key) ---------- */
+const WX_SAMPLE = [[-4, 9, 40, 71], [-9, 14, 30, 73], [-5, 11, 50, 71], [-3, 13, 60, 3], [-1, 8, 70, 3]].map(([t, w, d, c]) => ({ t, w, g: w + 6, d, c }));
+let WX = WX_SAMPLE, wxLive = false, wxTime = null;
+const WCODE = c => c === 0 ? 'clear sky' : c <= 2 ? 'partly cloudy' : c === 3 ? 'overcast' : c <= 48 ? 'fog' : c <= 57 ? 'drizzle' : c <= 67 ? 'rain' : c <= 77 ? 'snow' : c <= 82 ? 'rain showers' : c <= 86 ? 'snow showers' : 'thunderstorm';
+const COMPASS = d => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(d / 45) % 8];
+const fmtT = t => (t < 0 ? '−' : '') + Math.abs(Math.round(t)) + ' °C';
+const rkTime = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Reykjavik', hour: '2-digit', minute: '2-digit' }).format(wxTime || new Date());
+
+async function loadWx() {
+  if (driven) { renderWx(); return; } // stable numbers for capture
+  const q = 'latitude=' + HUTS.map(h => h.lat).join(',') + '&longitude=' + HUTS.map(h => h.lon).join(',') +
+    '&current=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code&wind_speed_unit=ms&timezone=Atlantic%2FReykjavik';
+  try {
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q);
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json(); const arr = Array.isArray(j) ? j : [j];
+    WX = arr.map(x => ({ t: x.current.temperature_2m, w: x.current.wind_speed_10m, g: x.current.wind_gusts_10m, d: x.current.wind_direction_10m, c: x.current.weather_code }));
+    wxLive = true; wxTime = new Date();
+  } catch (e) { wxLive = false; }
+  renderWx();
+}
+const arrowSvg = d => `<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="rgba(35,41,45,.25)"/><g style="transform:rotate(${d + 180}deg);transform-origin:17px 17px;transition:transform .8s cubic-bezier(.23,1,.32,1)"><path d="M17 6v22M17 6l-5 6M17 6l5 6" stroke="#23292d" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></svg>`;
+function renderWx() {
+  const w0 = WX[0];
+  $('lv-t').textContent = fmtT(w0.t);
+  $('lv-w').textContent = `wind ${Math.round(w0.w)} m/s from ${COMPASS(w0.d)}`;
+  $('lv-c').textContent = WCODE(w0.c);
+  $('lv-time').textContent = wxLive ? `updated ${rkTime()} local time` : 'sample reading';
+  $('board').innerHTML = HUTS.map((h, i) => { const w = WX[i]; return `<div class="st"><h3>${h.name}</h3><span class="el num">${h.alt.toLocaleString('en')} m</span><span class="t num">${fmtT(w.t)}</span><span class="c">${WCODE(w.c)}</span><div class="wind">${arrowSvg(w.d)}<div><b class="num">${Math.round(w.w)} m/s</b> from ${COMPASS(w.d)}<small class="num">gusts to ${Math.round(w.g)} m/s</small></div></div></div>`; }).join('');
+  $('src').textContent = wxLive ? `Weather from Open-Meteo, updated ${rkTime()} Reykjavík time. Refreshes every ten minutes.` : 'Live feed unavailable, showing a sample December reading. Weather data: Open-Meteo.';
+  setDay(curDay, true);
+}
+// season
+(() => {
+  const d = new Date(new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Reykjavik' }).format(new Date()));
+  const md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+  const open = md >= 626 && md <= 908;
+  $('status').classList.toggle('open', open);
+  $('status-t').textContent = open ? 'Trail open. Huts are staffed.' : 'Trail closed for winter. Snow covers the route until late June.';
+})();
+
+/* ---------- departures ---------- */
+const DEP = [['28 Jun – 1 Jul', 'Opening week, late snow', 7], ['5 – 8 Jul', 'Midnight sun', 10], ['12 – 15 Jul', 'Midnight sun', 4], ['19 – 22 Jul', 'Wildflowers at Álftavatn', 6], ['2 – 5 Aug', 'Warmest rivers', 9], ['16 – 19 Aug', 'First dark nights', 2], ['30 Aug – 2 Sep', 'Last group, aurora chance', 3]];
+$('dep').innerHTML = DEP.map(([d, n, taken]) => { const left = 10 - taken, full = left === 0; return `<li class="${full ? 'full' : ''}"><div class="d">${d}<small>${n}</small></div><div class="seats-wrap"><div class="seats" aria-hidden="true">${Array.from({ length: 10 }, (_, i) => `<i class="${i < taken ? 'taken' : ''}"></i>`).join('')}</div><span class="seat-note">${full ? 'Full, join the waiting list' : left === 1 ? '1 place left' : left + ' places left'}</span></div><span class="pr num">€1,290</span><button ${full ? 'disabled' : ''} data-d="${d}">${full ? 'Full' : 'Hold a place'}</button></li>`; }).join('');
+const toast = $('toast'); let tt;
+$('dep').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; toast.textContent = `Place held on ${b.dataset.d}. This is a concept site, so nothing was booked.`; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3200); });
+
+/* ---------- hero: film + headline width ---------- */
+const v = $('hv'), h1 = $('h1'), hero = document.querySelector('.hero');
+if (driven) v.pause();
+if (reduce && !driven) { v.removeAttribute('autoplay'); v.pause(); }
+const t0 = performance.now();
+
+/* ---------- map geometry ---------- */
+const W = 3200, H = 3400, PX = 60; // 60 px per km
+const lat0 = 63.684, lon0 = -19.509, KX = 49.2 * PX, KY = 111.2 * PX;
+const proj = h => [939 + (h.lon - lon0) * KX, 2724 - (h.lat - lat0) * KY];
+const HP = HUTS.map(proj);
+// noise
+const hash = (x, y) => { let n = x * 374761393 + y * 668265263; n = (n ^ (n >>> 13)) * 1274126177; return ((n ^ (n >>> 16)) >>> 0) / 4294967295; };
+const sm = t => t * t * (3 - 2 * t);
+const vnoise = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi; const a = hash(xi, yi), b = hash(xi + 1, yi), c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1); const u = sm(xf), w = sm(yf); return lerp(lerp(a, b, u), lerp(c, d, u), w); };
+const fbm = (x, y, o = 5) => { let s = 0, a = .5, f = 1; for (let i = 0; i < o; i++) { s += a * vnoise(x * f, y * f); f *= 2.03; a *= .5; } return s; };
+const ridge = (x, y) => { let s = 0, a = .5, f = 1; for (let i = 0; i < 4; i++) { s += a * (1 - Math.abs(vnoise(x * f, y * f) * 2 - 1)); f *= 2.1; a *= .5; } return s; };
+const g2 = (x, y, cx, cy, s) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * s * s));
+const [L, Hr, A, E, T] = HP;
+const ROT = -90 - Math.atan2(T[1] - L[1], T[0] - L[0]) * 180 / Math.PI; // deg, route points up
+const ROTR = -ROT * Math.PI / 180;
+const GL1 = [Hr[0] + 560, Hr[1] - 160], GL2 = [T[0] + 1050, T[1] + 160], LAKE = [A[0] + 70, A[1] + 50];
+function elev(x, y) {
+  let h = 280 + fbm(x / 520, y / 520) * 380 + ridge(x / 300 + 9, y / 300) * 260;
+  h += 520 * g2(x, y, Hr[0], Hr[1], 420) + 260 * g2(x, y, L[0] + 120, L[1] - 60, 300);
+  h += 900 * g2(x, y, GL1[0], GL1[1], 230) + 1250 * g2(x, y, GL2[0], GL2[1], 520);
+  h -= 260 * g2(x, y, T[0] - 60, T[1] + 40, 380) + 140 * g2(x, y, LAKE[0], LAKE[1], 160);
+  return h;
+}
+
+// route polyline with meanders
+const PTS = [], HUTIDX = [0];
+for (let i = 0; i < 4; i++) {
+  const [a, b] = [HP[i], HP[i + 1]]; const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
+  const N = 60;
+  for (let k = i ? 1 : 0; k <= N; k++) {
+    const t = k / N, env = Math.sin(t * Math.PI);
+    const off = env * (38 * Math.sin(t * Math.PI * (3 + i) + i * 1.7) + 16 * Math.sin(t * Math.PI * 11 + i));
+    PTS.push([a[0] + dx * t + nx * off, a[1] + dy * t + ny * off]);
+  }
+  HUTIDX.push(PTS.length - 1);
+}
+const CL = [0]; for (let i = 1; i < PTS.length; i++) CL.push(CL[i - 1] + Math.hypot(PTS[i][0] - PTS[i - 1][0], PTS[i][1] - PTS[i - 1][1]));
+const TOTAL = CL[CL.length - 1];
+const lenAtKm = k => { const i = Math.min(3, CUM.findIndex((c, j) => j > 0 && k <= c) - 1 < 0 ? 3 : CUM.findIndex((c, j) => j > 0 && k <= c) - 1); const f = clamp((k - CUM[i]) / (CUM[i + 1] - CUM[i])); return lerp(CL[HUTIDX[i]], CL[HUTIDX[i + 1]], f); };
+const ptAtLen = l => { let lo = 0, hi = CL.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (CL[m] < l) lo = m; else hi = m; } const f = (l - CL[lo]) / ((CL[hi] - CL[lo]) || 1); return [lerp(PTS[lo][0], PTS[hi][0], f), lerp(PTS[lo][1], PTS[hi][1], f), Math.atan2(PTS[hi][1] - PTS[lo][1], PTS[hi][0] - PTS[lo][0])]; };
+
+/* ---------- draw topo ---------- */
+function drawTopo() {
+  const cv = $('topo'), Q = innerWidth < 820 ? .6 : 1; cv.width = W * Q; cv.height = H * Q; const cx = cv.getContext('2d'); cx.scale(Q, Q);
+  const S = 10, GX = Math.ceil(W / S) + 1, GY = Math.ceil(H / S) + 1, G = new Float32Array(GX * GY);
+  for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) G[j * GX + i] = elev(i * S, j * S);
+  // tints
+  const img = cx.createImageData(GX, GY);
+  for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) {
+    const h = G[j * GX + i], x = i * S, y = j * S, k = (j * GX + i) * 4;
+    const ramp = [[200, [168, 188, 132]], [420, [184, 198, 150]], [620, [206, 202, 184]], [900, [200, 198, 194]], [1150, [214, 220, 222]], [1200, [246, 250, 250]]];
+    let c = ramp[ramp.length - 1][1];
+    for (let q = 1; q < ramp.length; q++) if (h < ramp[q][0]) { const f = clamp((h - ramp[q - 1][0]) / (ramp[q][0] - ramp[q - 1][0])); c = ramp[q - 1][1].map((v, n) => lerp(v, ramp[q][1][n], f)); break; }
+    const rhy = g2(x, y, L[0] + 40, L[1] - 40, 330) * clamp((h - 520) / 300);
+    if (rhy > .05) { const st = .5 + .5 * Math.sin(x * .02 + fbm(x / 90, y / 90) * 9); c = c.map((v, n) => lerp(v, st > .5 ? [226, 184, 116][n] : [214, 150, 118][n], rhy * .75)); }
+    const moss = clamp((620 - h) / 300) * fbm(x / 160 + 3, y / 160);
+    c = c.map((v, n) => lerp(v, [150, 176, 112][n], moss * .55));
+    const sand = g2(x, y, E[0] + 260, E[1] - 120, 320) * .8; c = c.map((v, n) => lerp(v, [118, 120, 124][n], sand));
+    img.data[k] = c[0]; img.data[k + 1] = c[1]; img.data[k + 2] = c[2]; img.data[k + 3] = 255;
+  }
+  const tmp = document.createElement('canvas'); tmp.width = GX; tmp.height = GY; tmp.getContext('2d').putImageData(img, 0, 0);
+  cx.imageSmoothingEnabled = true; cx.drawImage(tmp, 0, 0, GX * S, GY * S);
+  // hillshade-ish: light from NW
+  cx.globalCompositeOperation = 'multiply';
+  const sh = cx.createImageData(GX, GY);
+  for (let j = 1; j < GY - 1; j++) for (let i = 1; i < GX - 1; i++) {
+    const dx = G[j * GX + i + 1] - G[j * GX + i - 1], dy = G[(j + 1) * GX + i] - G[(j - 1) * GX + i];
+    const s = clamp(.97 - (dx + dy) * .0013, .8, 1.04); const k = (j * GX + i) * 4; const v = Math.round(255 * s);
+    sh.data[k] = v; sh.data[k + 1] = v; sh.data[k + 2] = Math.round(v * 1.01); sh.data[k + 3] = 255;
+  }
+  tmp.getContext('2d').putImageData(sh, 0, 0); cx.drawImage(tmp, 0, 0, GX * S, GY * S);
+  cx.globalCompositeOperation = 'source-over';
+  // grid (5 km)
+  cx.strokeStyle = 'rgba(35,41,45,.08)'; cx.lineWidth = 1.5;
+  for (let x = 130; x < W; x += PX * 5) { cx.beginPath(); cx.moveTo(x, 0); cx.lineTo(x, H); cx.stroke(); }
+  for (let y = 100; y < H; y += PX * 5) { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
+  // contours (marching squares)
+  const seg = (lv, idx) => {
+    cx.beginPath();
+    for (let j = 0; j < GY - 1; j++) for (let i = 0; i < GX - 1; i++) {
+      const a = G[j * GX + i], b = G[j * GX + i + 1], c = G[(j + 1) * GX + i + 1], d = G[(j + 1) * GX + i];
+      const m = (a > lv) | (b > lv) << 1 | (c > lv) << 2 | (d > lv) << 3; if (m === 0 || m === 15) continue;
+      const x = i * S, y = j * S;
+      const T = [x + S * (lv - a) / (b - a), y], R = [x + S, y + S * (lv - b) / (c - b)], B = [x + S * (lv - d) / (c - d), y + S], Lf = [x, y + S * (lv - a) / (d - a)];
+      const P = { 1: [Lf, T], 2: [T, R], 3: [Lf, R], 4: [R, B], 5: [Lf, T, R, B], 6: [T, B], 7: [Lf, B], 8: [B, Lf], 9: [T, B], 10: [T, R, B, Lf], 11: [R, B], 12: [R, Lf], 13: [T, R], 14: [Lf, T] }[m];
+      for (let q = 0; q < P.length; q += 2) { cx.moveTo(P[q][0], P[q][1]); cx.lineTo(P[q + 1][0], P[q + 1][1]); }
+    }
+    cx.strokeStyle = idx ? 'rgba(52,70,72,.62)' : 'rgba(60,82,84,.3)'; cx.lineWidth = idx ? 2.4 : 1.2; cx.stroke();
+  };
+  for (let lv = 100; lv < 2400; lv += 40) seg(lv, lv % 200 === 100);
+  // glacier crevasse hatching
+  cx.strokeStyle = 'rgba(120,160,170,.35)'; cx.lineWidth = 1.2;
+  for (let j = 0; j < GY - 1; j += 2) for (let i = 0; i < GX - 1; i += 3) { const h = G[j * GX + i]; if (h > 1250 && hash(i, j) > .55) { const x = i * S, y = j * S; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + 14, y + 5); cx.stroke(); } }
+  // rivers: descend from glacier edges by steepest descent
+  cx.strokeStyle = '#7fb3bf'; cx.lineCap = 'round'; cx.lineJoin = 'round';
+  const river = (x, y, w) => { cx.lineWidth = w; cx.beginPath(); cx.moveTo(x, y); for (let s = 0; s < 260; s++) { const e0 = elev(x, y), gx = elev(x + 6, y) - e0, gy = elev(x, y + 6) - e0, gl = Math.hypot(gx, gy) || 1; x -= gx / gl * 9 + (vnoise(x / 80, y / 80) - .5) * 6; y -= gy / gl * 9; if (x < 0 || y < 0 || x > W || y > H) break; cx.lineTo(x, y); } cx.stroke(); };
+  [[GL2[0] - 500, GL2[1] - 300, 6], [GL2[0] - 560, GL2[1] - 80, 5], [GL2[0] - 380, GL2[1] - 520, 4], [GL1[0] - 240, GL1[1] + 140, 3.5], [GL1[0] - 160, GL1[1] + 260, 3], [GL2[0] - 520, GL2[1] + 160, 5]].forEach(r => river(...r));
+  // lake
+  cx.fillStyle = '#9fc7cf'; cx.beginPath(); cx.ellipse(LAKE[0], LAKE[1], 120, 52, -.5, 0, Math.PI * 2); cx.fill();
+  cx.strokeStyle = 'rgba(35,41,45,.35)'; cx.lineWidth = 2; cx.stroke();
+  // place names
+  cx.fillStyle = 'rgba(35,41,45,.55)'; cx.textAlign = 'center';
+  const name = (t, x, y, f) => { cx.save(); cx.translate(x, y); cx.rotate(ROTR); cx.font = f; cx.fillText(t, 0, 0); cx.restore(); };
+  name('Torfajökull', GL1[0] + 40, GL1[1] - 40, 'italic 600 44px Archivo, sans-serif');
+  name('Mýrdalsjökull', GL2[0] - 40, GL2[1] - 40, 'italic 600 64px Archivo, sans-serif');
+  name('Mælifellssandur', E[0] + 300, E[1] - 180, 'italic 500 32px Archivo, sans-serif');
+}
+
+/* ---------- route svg ---------- */
+const NS = 'http://www.w3.org/2000/svg', rt = $('rt');
+const dStr = PTS.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+rt.innerHTML = `<path class="r-plan" d="${dStr}"/><path class="r-glow" id="rg" d="${dStr}"/><path class="r-done" id="rd" d="${dStr}"/>` +
+  HUTS.map((h, i) => { const [x, y] = HP[i]; const right = i % 2 === 0; return `<g class="hut" id="hut${i}"><circle cx="${x}" cy="${y}" r="15"/><g transform="rotate(${-ROT} ${x} ${y})"><text x="${x + (right ? 30 : -30)}" y="${y + 6}" text-anchor="${right ? 'start' : 'end'}">${h.name}</text><text class="alt" x="${x + (right ? 30 : -30)}" y="${y + 34}" text-anchor="${right ? 'start' : 'end'}">${h.alt.toLocaleString('en')} m</text></g></g>`; }).join('') +
+  `<circle class="head-ring" id="hr" r="16"/><circle class="head-dot" id="hd" r="13"/>`;
+const rd = $('rd'), rg = $('rg'), hd = $('hd'), hr = $('hr');
+[rd, rg].forEach(p => { p.style.strokeDasharray = TOTAL; p.style.strokeDashoffset = TOTAL; });
+
+/* ---------- profile svg ---------- */
+const prof = $('prof'), PW = 1000, PH = 120, ex = k => k / 55 * PW, ey = m => PH - 14 - (m - 150) / 950 * (PH - 34);
+const area = PROF.map(([k, m], i) => (i ? 'L' : 'M') + ex(k).toFixed(1) + ' ' + ey(m).toFixed(1)).join('') + `L${PW} ${PH}L0 ${PH}Z`;
+prof.innerHTML = `<defs><clipPath id="pc"><rect id="pcr" x="0" y="0" width="0" height="${PH}"/></clipPath></defs><path class="p-base" d="${area}"/><path class="p-done" d="${area}" clip-path="url(#pc)"/>` +
+  HUTS.map((h, i) => `<line x1="${ex(CUM[i])}" x2="${ex(CUM[i])}" y1="${ey(h.alt) - 4}" y2="${ey(h.alt) - 22}" stroke="#23292d" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`).join('') +
+  `<line id="pm" x1="0" x2="0" y1="0" y2="${PH}" stroke="#ff5b1f" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+// labels as HTML so they don't stretch
+const profBox = document.querySelector('.profile');
+HUTS.forEach((h, i) => { const s = document.createElement('span'); s.textContent = h.name; s.style.cssText = `position:absolute;bottom:${18 + 120 - ey(h.alt) + 26}px;left:calc(var(--pad) + (100% - 2*var(--pad)) * ${CUM[i] / 55});translate:${i === 4 ? '-100%' : i ? '-50%' : '0'} 0;font-size:12.5px;font-weight:600;white-space:nowrap`; profBox.appendChild(s); });
+
+/* ---------- day panel ---------- */
+let curDay = -1;
+const imgs = [...document.querySelectorAll('.panel figure img')], pbody = $('pbody');
+function setDay(i, quiet) {
+  if (i === curDay && !quiet) return;
+  const apply = () => {
+    const d = DAYS[i], dest = i + 1, w = WX[dest];
+    $('p-day').textContent = `Day ${i + 1} of 4`; $('p-time').textContent = d.time;
+    $('p-title').firstChild.textContent = d.title; $('p-sub').textContent = d.sub; $('p-text').textContent = d.text;
+    $('p-km').textContent = d.km + ' km'; $('p-up').textContent = '+' + d.up + ' m'; $('p-dn').textContent = '−' + d.dn + ' m';
+    $('p-hut').textContent = HUTS[dest].name; $('p-wt').textContent = fmtT(w.t); $('p-ww').textContent = `wind ${Math.round(w.w)} m/s from ${COMPASS(w.d)}`;
+    $('p-arr').style.transform = `rotate(${w.d}deg)`;
+    imgs.forEach((im, k) => im.classList.toggle('on', k === dest));
+  };
+  if (quiet || curDay < 0 || reduce) { curDay = i; apply(); return; }
+  curDay = i; pbody.classList.add('out'); setTimeout(() => { apply(); pbody.classList.remove('out'); }, 200);
+}
+setDay(0, true);
+
+/* ---------- camera ---------- */
+const trail = $('trail'), plane = $('plane'), stage = document.querySelector('.stage'), kmEl = $('km'), pcr = $('pcr'), pm = $('pm');
+let cam = null, lastKm = -1;
+function camFor(p) {
+  const vw = stage.clientWidth, vh = stage.clientHeight, mobile = vw < 820;
+  const intro = sm(clamp(p / .1)), outro = sm(clamp((p - .9) / .1));
+  const k = clamp((p - .06) / .86) * 55;
+  const l = lenAtKm(k), [hx, hy, ang] = ptAtLen(l);
+  // overview: whole route, flat
+  const ox = (HP[0][0] + HP[4][0]) / 2, oy = (HP[0][1] + HP[4][1]) / 2, os = Math.min(vh * (mobile ? .62 : .74) / 2110, vw * .8 / 1500);
+  const fs = mobile ? .62 : .9;
+  const blend = 1 - Math.min(intro, 1 - outro);
+  return { k, l, fx: lerp(hx, ox, blend), fy: lerp(hy, oy, blend), s: lerp(fs, os, blend), tilt: lerp(54, 30, blend), rot: ROT, ang,
+    sx: vw * lerp(mobile ? .5 : .6, mobile ? .5 : .62, blend), sy: vh * lerp(mobile ? .42 : .56, mobile ? .3 : .4, blend), hx, hy };
+}
+function frame() {
+  requestAnimationFrame(frame);
+  // hero film + headline
+  const now = performance.now();
+  if (v.duration) { if (cap()) { if (Math.abs(v.currentTime - 4) > .05) v.currentTime = 4; } else if (driven) { const t = (now / 1000) % v.duration; if (Math.abs(v.currentTime - t) > .02) v.currentTime = t; } }
+  const intro = reduce || cap() ? 1 : 1 - Math.pow(1 - clamp((now - t0 - 200) / 1600), 4);
+  const hp = clamp(scrollY / hero.offsetHeight);
+  h1.style.fontVariationSettings = `"wdth" ${(lerp(62, 112, intro) - hp * 40).toFixed(1)}`;
+  // map
+  const r = trail.getBoundingClientRect();
+  if (r.bottom < -50 || r.top > innerHeight + 50) return;
+  let p = clamp(-r.top / (trail.offsetHeight - stage.clientHeight));
+  if (cap()) p = .46;
+  const c = camFor(p);
+  if (!cam || cap()) cam = { ...c };
+  else { // smooth rotation, follow head
+    cam.rot = c.rot;
+    cam.fx = lerp(cam.fx, c.fx, .22); cam.fy = lerp(cam.fy, c.fy, .22); cam.s = lerp(cam.s, c.s, .2); cam.tilt = lerp(cam.tilt, c.tilt, .2);
+  }
+  plane.style.transformOrigin = `${cam.fx}px ${cam.fy}px`;
+  plane.style.transform = `translate3d(${(c.sx - cam.fx).toFixed(1)}px,${(c.sy - cam.fy).toFixed(1)}px,0) rotateX(${cam.tilt.toFixed(2)}deg) rotateZ(${cam.rot.toFixed(2)}deg) scale(${cam.s.toFixed(3)})`;
+  const off = TOTAL - c.l; rd.style.strokeDashoffset = off; rg.style.strokeDashoffset = off;
+  hd.setAttribute('cx', c.hx); hd.setAttribute('cy', c.hy); hr.setAttribute('cx', c.hx); hr.setAttribute('cy', c.hy);
+  const km = c.k;
+  if (Math.abs(km - lastKm) > .01) {
+    lastKm = km; kmEl.textContent = km.toFixed(1);
+    pcr.setAttribute('width', ex(km)); pm.setAttribute('x1', ex(km)); pm.setAttribute('x2', ex(km));
+    const day = Math.min(3, CUM.findIndex(cu => km < cu) - 1 < 0 ? 3 : CUM.findIndex(cu => km < cu) - 1);
+    setDay(day);
+    HUTS.forEach((_, i) => $('hut' + i).classList.toggle('on', km >= CUM[i] - .05));
+  }
+}
+
+drawTopo();
+loadWx(); setInterval(loadWx, 600000);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
